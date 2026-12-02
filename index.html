@@ -162,7 +162,7 @@
         VOLUNTEER GUIDE
       </div>
 
-      <!-- 5 Navigation Items -->
+      <!-- 6 Navigation Items -->
       <nav class="space-y-1.5" id="sidebarNav">
         <button type="button" data-section="home" onclick="switchSection('home')" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all bg-brand-light text-brand-primary cursor-pointer">
           <div class="flex items-center gap-3">
@@ -214,7 +214,7 @@
       </nav>
     </div>
 
-    <!-- Bottom Language Switcher (Matching Reference Style) -->
+    <!-- Bottom Language Switcher -->
     <div class="p-6 border-t border-slate-100">
       <div class="text-[11px] font-bold tracking-wider text-slate-400 uppercase mb-3" data-i18n="languageLabel">
         LANGUAGE
@@ -238,7 +238,7 @@
       <!-- ==================== 1. HOME SECTION ==================== -->
       <section id="home" class="app-section space-y-8">
         
-        <!-- Hero Banner Card (Exact Layout Match) -->
+        <!-- Hero Banner Card -->
         <div class="bg-white rounded-3xl shadow-xs border border-slate-200/70 overflow-hidden grid grid-cols-1 xl:grid-cols-12">
           
           <!-- Left Text Column -->
@@ -273,7 +273,7 @@
           </div>
         </div>
 
-        <!-- Quick Access Section (Matching 4-Column Cards) -->
+        <!-- Quick Access Section -->
         <div>
           <h2 class="text-lg font-bold text-brand-text mb-4" data-i18n="quickAccessTitle">Quick access</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -332,11 +332,12 @@
         <div class="mb-6">
           <span class="text-xs font-bold tracking-wider text-brand-primary uppercase" data-i18n="secScheduleTag">VOLUNTEER ROSTER</span>
           <h2 class="text-2xl font-bold text-brand-text mt-1" data-i18n="secScheduleTitle">Duty Schedule</h2>
-          <p class="text-sm text-slate-500 mt-1" data-i18n="secScheduleDesc">Search your name to view your assigned shift, counter post, and fellow teammates.</p>
+          <p class="text-sm text-slate-500 mt-1" data-i18n="secScheduleDesc">Search your name or filter by date and shift time to view assigned teammates.</p>
         </div>
 
-        <!-- Search Bar -->
-        <div class="bg-brand-bg p-4 rounded-2xl mb-6">
+        <!-- Search & Filter Bar -->
+        <div class="bg-brand-bg p-4 rounded-2xl mb-6 space-y-3">
+          <!-- Name Search -->
           <div class="relative">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
             <input 
@@ -346,19 +347,75 @@
               placeholder="Search volunteer or Keyman name e.g. Ando, Pongwanich, Vidal..." 
               class="w-full pl-10 pr-9 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent"
             />
-            <button id="clearSearchBtn" onclick="clearScheduleSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+            <button id="clearSearchBtn" onclick="clearScheduleSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer" title="Clear search">
               <i data-lucide="x-circle" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Date & Shift Time Filters -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Date Select -->
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1 px-1" data-i18n="schedFilterDate">Date (วันที่)</label>
+              <select id="scheduleDateFilter" onchange="renderSchedule()" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-brand-text focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                <option value="" data-i18n="schedSelectDateDefault">-- Select Date (เลือกวันที่) --</option>
+                <option value="ALL" data-i18n="schedAllDatesOption">All Dates (ทุกวัน 2 – 17 Dec 2026)</option>
+                <option value="2 Dec">Wed 2 Dec 2026</option>
+                <option value="3 Dec">Thu 3 Dec 2026</option>
+                <option value="4 Dec">Fri 4 Dec 2026</option>
+                <option value="5 Dec">Sat 5 Dec 2026</option>
+                <option value="6 Dec">Sun 6 Dec 2026</option>
+                <option value="7 Dec">Mon 7 Dec 2026</option>
+                <option value="8 Dec">Tue 8 Dec 2026</option>
+                <option value="9 Dec">Wed 9 Dec 2026</option>
+                <option value="14 Dec">Mon 14 Dec 2026 (Post-convention)</option>
+                <option value="15 Dec">Tue 15 Dec 2026 (Post-convention)</option>
+                <option value="16 Dec">Wed 16 Dec 2026 (Post-convention)</option>
+                <option value="17 Dec">Thu 17 Dec 2026 (Post-convention)</option>
+              </select>
+            </div>
+
+            <!-- Shift Time Select -->
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1 px-1" data-i18n="schedFilterShift">Shift Time (กะเวลา)</label>
+              <select id="scheduleShiftFilter" onchange="renderSchedule()" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-brand-text focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                <option value="" data-i18n="schedSelectShiftDefault">-- Select Shift Time (เลือกกะเวลา) --</option>
+                <option value="ALL" data-i18n="schedAllShiftsOption">All Shifts (ทุกกะเวลา)</option>
+                <optgroup label="Main Convention Shifts (2 – 9 Dec)">
+                  <option value="00:00-04:00">00:00 - 04:00</option>
+                  <option value="04:00-08:00">04:00 - 08:00</option>
+                  <option value="08:00-12:00">08:00 - 12:00</option>
+                  <option value="12:00-17:00">12:00 - 17:00</option>
+                  <option value="17:00-20:00">17:00 - 20:00</option>
+                  <option value="20:00-23:59">20:00 - 23:59</option>
+                </optgroup>
+                <optgroup label="Post-Convention Shifts (14 – 17 Dec)">
+                  <option value="08:00-10:00">08:00 - 10:00</option>
+                  <option value="10:00-12:00">10:00 - 12:00</option>
+                  <option value="12:00-14:00">12:00 - 14:00</option>
+                  <option value="14:00-16:00">14:00 - 16:00</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Filter Summary & Reset Button -->
+          <div id="scheduleFilterBar" class="hidden pt-1 flex items-center justify-between text-xs">
+            <span id="scheduleResultCount" class="font-bold text-brand-primary"></span>
+            <button type="button" onclick="resetScheduleFilters()" class="inline-flex items-center gap-1 font-semibold text-slate-500 hover:text-brand-primary transition-colors cursor-pointer">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span data-i18n="resetFilterBtn">Reset Filters</span>
             </button>
           </div>
         </div>
 
-        <!-- Initial Prompt State (Before Searching) -->
+        <!-- Initial Prompt State (Before Searching or Selecting Filter) -->
         <div id="scheduleInitial" class="text-center py-12 bg-brand-bg rounded-2xl border border-dashed border-slate-300">
           <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand-primary flex items-center justify-center mx-auto mb-3">
             <i data-lucide="search" class="w-6 h-6"></i>
           </div>
-          <p class="font-bold text-base text-brand-text" data-i18n="initialSearchTitle">ค้นหารายชื่ออาสาสมัคร</p>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="initialSearchSub">พิมพ์ชื่อหรือนามสกุลในช่องค้นหาด้านบนเพื่อดูวัน เวลาเข้างาน และเพื่อนร่วมทีม</p>
+          <p class="font-bold text-base text-brand-text" data-i18n="initialSearchTitle">ค้นหารายชื่อ หรือเลือกวันและกะเวลา</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="initialSearchSub">พิมพ์ชื่อในช่องค้นหา หรือเลือกวันที่/กะเวลาด้านบนเพื่อดูตารางปฏิบัติงานและเพื่อนร่วมทีม</p>
         </div>
 
         <!-- Schedule Cards Grid -->
@@ -369,8 +426,8 @@
         <!-- Empty Search State -->
         <div id="scheduleEmpty" class="hidden text-center py-10 bg-brand-bg rounded-2xl border border-dashed border-slate-300">
           <i data-lucide="user-x" class="w-9 h-9 text-slate-400 mx-auto mb-2"></i>
-          <p class="font-bold text-sm text-brand-text" data-i18n="noResultTitle">No matching volunteer found</p>
-          <p class="text-xs text-slate-500 mt-1" data-i18n="noResultSub">Try checking the spelling or search with another name.</p>
+          <p class="font-bold text-sm text-brand-text" data-i18n="noResultTitle">No matching shift or volunteer found</p>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="noResultSub">Try adjusting the date, shift time, or volunteer name.</p>
         </div>
       </section>
 
@@ -585,12 +642,20 @@
         allocEmptySub: 'Try selecting another date or shift time.',
         secScheduleTag: 'VOLUNTEER ROSTER • 2–17 DEC 2026',
         secScheduleTitle: 'Duty Schedule (61 Shifts)',
-        secScheduleDesc: 'Search your name to view your assigned date, shift time, Keymen, and fellow teammates.',
+        secScheduleDesc: 'Search your name or filter by date and shift time to view Keymen and fellow teammates.',
         searchPlaceholder: 'Search volunteer or Keyman e.g. Ando, Pongwanich, Vidal...',
-        initialSearchTitle: 'Search Volunteer Name',
-        initialSearchSub: 'Type a volunteer or Keyman name above to view assigned dates, shift times, and teammates.',
-        noResultTitle: 'No matching volunteer found',
-        noResultSub: 'Please check the spelling or try searching with another name.',
+        schedFilterDate: 'Date',
+        schedFilterShift: 'Shift Time',
+        schedSelectDateDefault: '-- Select Date --',
+        schedAllDatesOption: 'All Dates (2 – 17 Dec 2026)',
+        schedSelectShiftDefault: '-- Select Shift Time --',
+        schedAllShiftsOption: 'All Shifts',
+        resetFilterBtn: 'Reset Filters',
+        shiftsFoundLabel: 'shifts found',
+        initialSearchTitle: 'Search Name or Select Date / Shift',
+        initialSearchSub: 'Type a volunteer/Keyman name or select a date/shift time above to view assigned teammates.',
+        noResultTitle: 'No matching shift or volunteer found',
+        noResultSub: 'Please check the spelling or try adjusting the date and shift time filters.',
         keymenLabel: 'Keymen on duty:',
         coworkersLabel: 'Volunteers on duty:',
         noVolLabel: 'Keyman-only shift (0 volunteers)',
@@ -663,12 +728,20 @@
         allocEmptySub: 'ลองเปลี่ยนตัวเลือกวันที่หรือกะเวลา',
         secScheduleTag: 'ตารางเวรปฏิบัติงาน • 2–17 ธ.ค. 2026',
         secScheduleTitle: 'Duty Schedule (ตารางการทำงาน 61 กะ)',
-        secScheduleDesc: 'พิมพ์ชื่อเพื่อค้นหาวัน เวลาเข้างาน Keyman และทีมอาสาสมัครที่ปฏิบัติงานร่วมกัน',
+        secScheduleDesc: 'พิมพ์ชื่อ หรือกรองตามวันที่และกะเวลา เพื่อดู Keyman และทีมอาสาสมัครที่ปฏิบัติงานร่วมกัน',
         searchPlaceholder: 'ค้นหารายชื่ออาสาสมัคร หรือ Keyman เช่น พงษ์วานิช, Vidal, Ando...',
-        initialSearchTitle: 'ค้นหารายชื่ออาสาสมัคร',
-        initialSearchSub: 'พิมพ์ชื่อหรือนามสกุลในช่องค้นหาด้านบนเพื่อดูวัน เวลาเข้างาน และเพื่อนร่วมทีม',
-        noResultTitle: 'ไม่พบรายชื่ออาสาสมัครที่ค้นหา',
-        noResultSub: 'กรุณาตรวจสอบตัวสะกด หรือลองค้นหาด้วยชื่ออื่น',
+        schedFilterDate: 'เลือกวันที่ (Date)',
+        schedFilterShift: 'เลือกกะเวลา (Shift)',
+        schedSelectDateDefault: '-- เลือกวันที่ --',
+        schedAllDatesOption: 'ทุกวัน (2 – 17 ธ.ค. 2026)',
+        schedSelectShiftDefault: '-- เลือกกะเวลา --',
+        schedAllShiftsOption: 'ทุกกะเวลา',
+        resetFilterBtn: 'ล้างตัวกรอง',
+        shiftsFoundLabel: 'กะที่พบ',
+        initialSearchTitle: 'ค้นหารายชื่อ หรือเลือกวันและกะเวลา',
+        initialSearchSub: 'พิมพ์ชื่อในช่องค้นหา หรือเลือกวันที่/กะเวลาด้านบนเพื่อดูตารางปฏิบัติงานและเพื่อนร่วมทีม',
+        noResultTitle: 'ไม่พบข้อมูลกะหรือรายชื่อที่ค้นหา',
+        noResultSub: 'กรุณาตรวจสอบตัวสะกด หรือลองเปลี่ยนตัวเลือกวันที่และกะเวลา',
         keymenLabel: 'Keyman ประจำกะ:',
         coworkersLabel: 'อาสาสมัครที่ปฏิบัติงานร่วมกัน:',
         noVolLabel: 'กะเฉพาะ Keyman (ไม่มีอาสาสมัครเพิ่มเติม)',
@@ -837,7 +910,7 @@
       { date: 'Tue 8 Dec', shift: '04:00-08:00', desks: [['Ambassador Hotel Bangkok (11)', 'Hilton Bangkok Grande Asoke (2)'], ['Montien Hotel Surawong Bangkok (3)', 'Movenpick Sukhumvit 15 (2)'], ['Hilton Sukhumvit Bangkok (2)', 'DoubleTree by Hilton Sukhumvit (2)']], note: 'เปิด 3 กลุ่มเพื่อให้แต่ละกลุ่มไม่เกิน 2 โรงแรม' },
       { date: 'Tue 8 Dec', shift: '08:00-12:00', desks: [['Ambassador Hotel Bangkok (24)'], ['Montien Hotel Surawong Bangkok (8)', 'Hilton Bangkok Grande Asoke (4)'], ['Hilton Sukhumvit Bangkok (4)', 'DoubleTree by Hilton Sukhumvit (2)']], note: 'เปิด 3 กลุ่ม' },
       { date: 'Tue 8 Dec', shift: '12:00-17:00', desks: [['Ambassador Hotel Bangkok (38)'], ['Movenpick Hotel Sukhumvit 15 Bangkok (13)'], ['Hilton Sukhumvit Bangkok (7)', 'DoubleTree by Hilton Sukhumvit (2)'], ['Montien Hotel Surawong Bangkok (3)', 'Hilton Bangkok Grande Asoke (2)']], note: 'เปิด 4 กลุ่มเพื่อให้ไม่เกิน 2 โรงแรม/กลุ่ม' },
-      { date: 'Tue 8 Dec', shift: '17:00-20:00', desks: [['Ambassador Hotel Bangkok (10)', 'Hilton Bangkok Grande Asoke (2)'], ['Movenpick Sukhumvit 15 (2)', 'Montien Hotel Surawong Bangkok (2)']], note: 'เปิด 2 กลุ่ม (กลุ่มละ 2 คน)' },
+      { date: 'Tue 8 Dec', shift: '17:00-20:00', desks: [['Ambassador Hotel Bangkok (10)', 'Hilton Bangkok Grande Asoke (2)'], ['Movenpick Sukhumvit 15 (2)', 'Montien Surawong Bangkok (2)']], note: 'เปิด 2 กลุ่ม (กลุ่มละ 2 คน)' },
       { date: 'Tue 8 Dec', shift: '20:00-23:59', desks: [['Ambassador Hotel Bangkok (7)', 'Hilton Bangkok Grande Asoke (3)'], ['Movenpick Hotel Sukhumvit 15 Bangkok (7)'], ['Montien Hotel Surawong Bangkok (3)', 'Hilton Sukhumvit Bangkok (2)']], note: 'เปิด 3 กลุ่ม' },
 
       // Wed 9 Dec 2026
@@ -1377,29 +1450,45 @@
 
     function renderSchedule() {
       const query = document.getElementById('scheduleSearch').value.trim().toLowerCase();
+      const dateVal = document.getElementById('scheduleDateFilter').value;
+      const shiftVal = document.getElementById('scheduleShiftFilter').value;
+
       document.getElementById('clearSearchBtn').classList.toggle('hidden', query.length === 0);
 
       const grid = document.getElementById('scheduleGrid');
       const emptyState = document.getElementById('scheduleEmpty');
       const initialState = document.getElementById('scheduleInitial');
+      const filterBar = document.getElementById('scheduleFilterBar');
+      const resultCountEl = document.getElementById('scheduleResultCount');
+      const dict = i18n[currentLang];
 
-      // By default (empty query), hide schedule cards and show initial search prompt
-      if (query === '') {
+      const hasAnyCriteria = query !== '' || dateVal !== '' || shiftVal !== '';
+
+      // By default (no name query, no date, and no shift selected), hide schedule cards and show initial search prompt
+      if (!hasAnyCriteria) {
         grid.innerHTML = '';
         grid.classList.add('hidden');
         grid.classList.remove('grid');
         emptyState.classList.add('hidden');
+        filterBar.classList.add('hidden');
         initialState.classList.remove('hidden');
         lucide.createIcons();
         return;
       }
 
       initialState.classList.add('hidden');
+      filterBar.classList.remove('hidden');
 
       const filtered = dutyData.filter(item => {
-        return item.keymen.some(k => k.toLowerCase().includes(query)) ||
-               item.volunteers.some(v => v.toLowerCase().includes(query));
+        const matchQuery = query === '' ||
+          item.keymen.some(k => k.toLowerCase().includes(query)) ||
+          item.volunteers.some(v => v.toLowerCase().includes(query));
+        const matchDate = dateVal === '' || dateVal === 'ALL' || item.dateCode === dateVal;
+        const matchShift = shiftVal === '' || shiftVal === 'ALL' || item.time === shiftVal;
+        return matchQuery && matchDate && matchShift;
       });
+
+      resultCountEl.textContent = `${filtered.length} ${dict.shiftsFoundLabel}`;
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
@@ -1413,7 +1502,6 @@
       emptyState.classList.add('hidden');
       grid.classList.remove('hidden');
       grid.classList.add('grid');
-      const dict = i18n[currentLang];
 
       grid.innerHTML = filtered.map(item => {
         const isPost = item.type === 'post';
@@ -1501,6 +1589,13 @@
 
     function clearScheduleSearch() {
       document.getElementById('scheduleSearch').value = '';
+      renderSchedule();
+    }
+
+    function resetScheduleFilters() {
+      document.getElementById('scheduleSearch').value = '';
+      document.getElementById('scheduleDateFilter').value = '';
+      document.getElementById('scheduleShiftFilter').value = '';
       renderSchedule();
     }
 
